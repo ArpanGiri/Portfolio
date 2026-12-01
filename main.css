@@ -1354,3 +1354,52 @@ section,
 .about .content ul li span {
   overflow-wrap: anywhere;
 }
+
+/*--------------------------------------------------------------
+# Project cards (image + visible description)
+--------------------------------------------------------------*/
+.portfolio .project-card {
+  background-color: var(--surface-color);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.portfolio .project-body {
+  padding: 20px 22px 24px;
+}
+
+.portfolio .project-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.portfolio .project-body p {
+  font-size: 15px;
+  margin-bottom: 0;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+/*--------------------------------------------------------------
+# Services: deliverables line + link to related project
+--------------------------------------------------------------*/
+.services .service-item .deliverables {
+  font-size: 14px;
+  margin: 10px 0 8px;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+.services .service-item .service-link {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.services .service-item .service-link i {
+  transition: 0.3s;
+}
+
+.services .service-item .service-link:hover i {
+  margin-left: 4px;
+}
