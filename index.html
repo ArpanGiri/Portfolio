@@ -420,6 +420,7 @@
               <p class="pub-venue"><em>GeoJournal</em>, 87(3), 1575–1591 · Springer · First online November 2020</p>
               <p class="pub-desc">A spatio-temporal inventory of Chandernagore's tangible and intangible Indo-French heritage, built with GPS plotting and GIS mapping, leading to a tourism revival strategy for the former French colony.</p>
               <div class="pub-links">
+                <a href="chandernagore-heritage-tourism.pdf" class="doc-view-btn" data-doc="chandernagore-heritage-tourism.pdf" data-title="Urban heritage tourism in Chandernagore, India: revival of shared Indo-French Legacy" data-fallback="https://www.researchgate.net/publication/345264041_Urban_heritage_tourism_in_Chandernagore_India_revival_of_shared_Indo-French_Legacy"><i class="bi bi-file-earmark-pdf"></i> Read paper</a>
                 <a href="https://www.researchgate.net/publication/345264041_Urban_heritage_tourism_in_Chandernagore_India_revival_of_shared_Indo-French_Legacy" target="_blank" rel="noopener"><i class="bi bi-journal-text"></i> ResearchGate</a>
                 <a href="https://doi.org/10.1007/s10708-020-10328-8" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i> DOI: 10.1007/s10708-020-10328-8</a>
               </div>
@@ -428,12 +429,13 @@
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="publication-item h-100">
-              <div class="pub-meta"><span class="pub-type">Paper</span><span>Academia.edu</span></div>
+              <div class="pub-meta"><span class="pub-type">Journal Article</span><span>Indian Journal of Spatial Science · 2018</span></div>
               <h3><a href="https://www.academia.edu/38955253/Mapping_the_Districts_of_West_Bengal_using_Geospatial_Technology?source=swp_share" target="_blank" rel="noopener">Mapping the Districts of West Bengal using Geospatial Technology</a></h3>
-              <p class="pub-authors">Dr Ashis Sarkar, Partha Nandi,<strong>Arpan Giri</strong></p>
-              <p class="pub-venue"><em>Indian Journal of Spatial Science </em>,Spring Issue, 10 (1) 2018 pp. 112 - 121, EISSN: 2249 - 4316  2018</p>
+              <p class="pub-authors">Dr Ashis Sarkar, Partha Nandi, <strong>Arpan Giri</strong></p>
+              <p class="pub-venue"><em>Indian Journal of Spatial Science</em>, Spring Issue, 10(1), pp. 112–121 · 2018 · EISSN: 2249-4316</p>
               <p class="pub-desc">Applying geospatial technology to map and profile the districts of West Bengal.</p>
               <div class="pub-links">
+                <a href="mapping-west-bengal-districts.pdf" class="doc-view-btn" data-doc="mapping-west-bengal-districts.pdf" data-title="Mapping the Districts of West Bengal using Geospatial Technology" data-fallback="https://www.academia.edu/38955253/Mapping_the_Districts_of_West_Bengal_using_Geospatial_Technology"><i class="bi bi-file-earmark-pdf"></i> Read paper</a>
                 <a href="https://www.academia.edu/38955253/Mapping_the_Districts_of_West_Bengal_using_Geospatial_Technology" target="_blank" rel="noopener"><i class="bi bi-journal-text"></i> Academia.edu</a>
               </div>
             </div>
@@ -765,6 +767,33 @@
 
   </footer>
 
+  <!-- Publication Document Viewer -->
+  <div class="modal fade doc-viewer" id="docViewerModal" tabindex="-1" aria-labelledby="docViewerTitle" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content">
+        <div class="dv-toolbar">
+          <div class="dv-title" id="docViewerTitle">Document</div>
+          <div class="dv-controls">
+            <button type="button" class="dv-btn dv-prev" title="Previous page" aria-label="Previous page"><i class="bi bi-chevron-up"></i></button>
+            <span class="dv-pages-label"><span class="dv-page-num">–</span> / <span class="dv-page-count">–</span></span>
+            <button type="button" class="dv-btn dv-next" title="Next page" aria-label="Next page"><i class="bi bi-chevron-down"></i></button>
+            <span class="dv-sep"></span>
+            <button type="button" class="dv-btn dv-zoom-out" title="Zoom out" aria-label="Zoom out"><i class="bi bi-zoom-out"></i></button>
+            <span class="dv-zoom-label">100%</span>
+            <button type="button" class="dv-btn dv-zoom-in" title="Zoom in" aria-label="Zoom in"><i class="bi bi-zoom-in"></i></button>
+            <span class="dv-sep"></span>
+            <a class="dv-btn dv-download" href="#" download title="Download PDF" aria-label="Download PDF"><i class="bi bi-download"></i></a>
+            <a class="dv-btn dv-newtab" href="#" target="_blank" rel="noopener" title="Open in new tab" aria-label="Open in new tab"><i class="bi bi-box-arrow-up-right"></i></a>
+            <button type="button" class="dv-btn dv-close" data-bs-dismiss="modal" title="Close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+          </div>
+        </div>
+        <div class="dv-pages" tabindex="0">
+          <div class="dv-status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
@@ -784,6 +813,8 @@
 
   <!-- Main JS File -->
   <script src="main.js"></script>
+  <script src="pdf.min.js"></script>
+  <script src="doc-viewer.js"></script>
 
   <!-- Contact form: open the visitor's email app with the message pre-filled -->
   <script>
