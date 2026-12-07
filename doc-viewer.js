@@ -25,6 +25,7 @@
   const statusEl = modalEl.querySelector('.dv-status');
 
   let pdfDoc = null;
+  let viewOnly = false;
   let zoom = 1; // relative to "fit width"
   let renderToken = 0;
   let observer = null;
@@ -78,10 +79,12 @@
     }
   }
 
-  async function open(url, title, fallback) {
+  async function open(url, title, fallback, noDownload) {
     titleEl.textContent = title || 'Document';
-    downloadBtn.href = url;
-    newTabBtn.href = url;
+    viewOnly = !!noDownload;
+    modalEl.classList.toggle('dv-view-only', viewOnly);
+    downloadBtn.href = viewOnly ? '#' : url;
+    newTabBtn.href = viewOnly ? '#' : url;
     pageNumEl.textContent = '–';
     pageCountEl.textContent = '–';
     zoom = 1;
@@ -123,6 +126,11 @@
   modalEl.querySelector('.dv-zoom-in').addEventListener('click', function () { if (pdfDoc && zoom < 3) { zoom = +(zoom + 0.25).toFixed(2); renderAll(); } });
   modalEl.querySelector('.dv-zoom-out').addEventListener('click', function () { if (pdfDoc && zoom > 0.5) { zoom = +(zoom - 0.25).toFixed(2); renderAll(); } });
   modalEl.addEventListener('hidden.bs.modal', function () { renderToken++; if (pdfDoc) { pdfDoc.destroy(); pdfDoc = null; } });
+  pagesEl.addEventListener('contextmenu', function (e) { if (viewOnly) e.preventDefault(); });
+  pagesEl.addEventListener('dragstart', function (e) { if (viewOnly) e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    if (viewOnly && modalEl.classList.contains('show') && (e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p')) e.preventDefault();
+  });
   modalEl.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(1);
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(-1);
@@ -138,7 +146,7 @@
   document.querySelectorAll('.doc-view-btn').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
-      open(btn.dataset.doc, btn.dataset.title, btn.dataset.fallback);
+      open(btn.dataset.doc, btn.dataset.title, btn.dataset.fallback, btn.dataset.noDownload === 'true');
     });
   });
 })();

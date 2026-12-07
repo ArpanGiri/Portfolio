@@ -1545,3 +1545,50 @@ section,
 body.modal-open .scroll-top {
   display: none !important;
 }
+
+/*--------------------------------------------------------------
+# Project actions + view-only documents
+--------------------------------------------------------------*/
+.portfolio .project-body .project-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.portfolio .portfolio-content {
+  position: relative;
+}
+
+.doc-viewer.dv-view-only .dv-download,
+.doc-viewer.dv-view-only .dv-newtab {
+  display: none;
+}
+
+.doc-viewer.dv-view-only .dv-page canvas {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  body.modal-open .doc-viewer.dv-view-only {
+    display: none !important;
+  }
+}
+
+/* Whole project image is clickable for cards with a stretched link */
+.portfolio .portfolio-content .portfolio-info .preview-link.stretched-link {
+  inset: 0;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio .portfolio-content .portfolio-info .preview-link.stretched-link::after {
+  display: none;
+}
